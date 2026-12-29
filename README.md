@@ -4,97 +4,140 @@
   </a>
 </p>
 
-# Framework Consent Mode v2 & Conformidade Técnica RGPD
+# Framework Consent Mode v2 & RGPD & CNPD (Lei n.º 58/2019) (`@tavardt-pt/consent-mode-v2-framework`)
 
-[![Diagnóstico Técnico](https://img.shields.io/badge/TAVARDT-Diagn%C3%B3stico%20T%C3%A9cnico-5b3cf5.svg)](https://tools.tavardt.com/pt/validador-consent-mode-v2-rgpd/)
-[![JavaScript](https://img.shields.io/badge/JavaScript-Node.js-yellow.svg)](https://nodejs.org/)
+[![CI](https://github.com/TAVARDT-Portugal/consent-mode-v2-cnpd-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/TAVARDT-Portugal/consent-mode-v2-cnpd-framework/actions/workflows/ci.yml)
+[![TAVARDT Web Validator](https://img.shields.io/badge/TAVARDT-Web%20Validator-1e00ff.svg)](https://tools.tavardt.com/pt/validador-consent-mode-v2-rgpd/)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-***
-
-Implementação técnica do Google Consent Mode v2, bloqueio prévio de scripts de rastreamento e conformidade regulatória desenvolvida pela **TAVARDT**, em estrito alinhamento com as orientações da CNPD e o RGPD da União Europeia.
-
-Para garantir a conformidade estrita com a legislação de privacidade, insira o script de inicialização no `<head>` do documento antes de carregar o Google Tag Manager. A execução precoce estabelece o estado padrão negado antes que qualquer pixel de medição grave cookies ou capture identificadores.
+RGPD (Regulamento UE 2016/679), Lei n.º 58/2019, Lei n.º 41/2004 (Art. 5.º — alterada pela Lei n.º 46/2012) e orientações da CNPD — zero-dependency JavaScript runtime + **`npx` CLI Auditor** + **GitHub Action**.
 
 ***
 
-## Capacidades Centrais e Arquitetura Defensiva
+## 1. Audite o seu site em 5 segundos (CLI)
 
-* **Estado Padrão Negado (Default Denied)**: Define de imediato `ad_storage`, `ad_user_data`, `ad_personalization` e `analytics_storage` como negados antes da carga de scripts.
-* **API de Atualização Orientada a Eventos**: Disponibiliza a função global `window.tavardtUpdateConsent` para sincronizar escolhas de qualquer CMP diretamente no `dataLayer`.
-* **Redação Automática de Parâmetros de Anúncios**: Ativa `ads_data_redaction` para suprimir identificadores como GCLID das requisições quando não houver consentimento.
-* **Preservação de Tráfego sem Cookies**: Habilita `url_passthrough` para garantir atribuição anônima de conversões entre páginas sem persistência local no dispositivo.
-* **Zero Sobrecarga de Dependências**: Desenvolvido em JavaScript puro (`consent-mode-v2.js`), operando com execução inferior a 1 milissegundo.
+Sem clonar repositórios nem instalar dependências:
+
+```bash
+npx @tavardt-pt/consent-mode-v2-framework https://ag.tavardt.com/pt/
+```
+
+### Exemplo real de saída no terminal
+
+```text
+==============================================================
+  TAVARDT Portugal — Auditor Consent Mode v2 & RGPD & CNPD (Lei n.º 58/2019)
+==============================================================
+  Alvo:  https://ag.tavardt.com/pt/
+  Pontuação:   [####################] 100/100 (Nota A+)
+  Estado:  CONFORME (>= 80)
+--------------------------------------------------------------
+  [OK]    Declaração consent default presente (+25 pts)
+  [OK]    Ordem de execução antes do GTM / gtag.js (+20 pts)
+  [OK]    4 sinais obrigatórios v2 em "denied" (+25 pts)
+  [OK]    ads_data_redaction & url_passthrough ativos (+10 pts)
+  [OK]    Sem píxeis de terceiros a disparar antes do consentimento (+15 pts)
+  [OK]    Referência de Privacidade / RGPD & CNPD (Lei n.º 58/2019) detetada (+5 pts)
+--------------------------------------------------------------
+  Validador web: https://tools.tavardt.com/pt/validador-consent-mode-v2-rgpd/
+==============================================================
+```
+
+### Opções do CLI (pronto para CI/CD e relatórios)
+
+* `--markdown`: gera tabela pronta para Pull Requests, Notion ou relatórios de cliente.
+* `--json`: saída estruturada para automações e monitorização.
+* `--strict`: devolve código `1` se a pontuação for inferior a `80`.
 
 ***
 
-## Vetores de Risco e Impacto Operacional
+## 2. Automação no GitHub Actions
 
-Publicar etiquetas de marketing e analytics sem bloqueio prévio de consentimento expõe empresas a multas regulatórias e falhas de mensuração. O framework mitiga quatro riscos críticos:
+Adicione a `.github/workflows/consent-audit.yml`:
 
-* **Disparo Indevido de Tags sem Consentimento**: Scripts de mídia gravando cookies antes da autorização do usuário, gerando infrações diretas à lei de privacidade.
-* **Perda de Modelagem e Dados de Conversão**: Ausência dos sinais do Consent Mode v2, resultando em bloqueio de campanhas no Google Ads e GA4.
-* **Vazamento de Identificadores de Clique**: Tráfego de parâmetros de rastreamento em requisições de rede sem respaldo de consentimento prévio.
-* **Condições de Corrida no Sequenciamento de Tags**: Tags analíticas disparando antes que a CMP consiga registrar o estado do usuário.
+```yaml
+name: Consent Mode v2 Audit
+on: [push, pull_request]
+
+jobs:
+  consent-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: TAVARDT-Portugal/consent-mode-v2-cnpd-framework@v1
+        with:
+          target: https://ag.tavardt.com/pt/
+          strict: 'true'
+          format: 'markdown'
+```
 
 ***
 
-## Guia de Implementação e Integração
+## 3. Implementação do Runtime no `<head>`
 
-Insira o script no ponto mais alto do `<head>` da aplicação antes do carregamento de qualquer container de tags:
+Insira `consent-mode-v2.js` estritamente **antes** do Google Tag Manager ou `gtag.js`:
 
 ```html
 <script src="consent-mode-v2.js"></script>
 ```
 
-### Script Execution Snippet
+### Bloqueio declarativo de píxeis de terceiros (`Meta`, `TikTok`, `Hotjar`, etc.)
+
+Píxeis sem suporte nativo de Consent Mode devem usar `type="text/plain"` e `data-tavardt-consent`:
+
+```html
+<script type="text/plain" data-tavardt-consent="marketing">
+  fbq('init', 'YOUR_PIXEL_ID');
+  fbq('track', 'PageView');
+</script>
+```
+
+### API no navegador / npm (persistência automática e TypeScript)
 
 ```javascript
-// Programmatic consent update triggered by CMP callback
 window.tavardtUpdateConsent({
-    marketing: true,
-    analytics: true,
-    preferences: false
+  marketing: true,
+  analytics: true,
+  preferences: false
 });
+
+const current = window.tavardtGetConsent();
+window.tavardtResetConsent();
+```
+
+Ou via npm / bundler (inclui `index.d.ts`):
+
+```bash
+npm install @tavardt-pt/consent-mode-v2-framework
+```
+
+```ts
+import TAVARDTConsent from '@tavardt-pt/consent-mode-v2-framework';
+
+TAVARDTConsent.updateConsent({ marketing: true, analytics: true, preferences: false });
 ```
 
 ***
 
-## Perguntas Técnicas Frequentes
+## 4. Testes Automatizados
 
-### Quais parâmetros específicos de consentimento o Google Consent Mode v2 exige para conformidade?
-
-O Consent Mode v2 adiciona os parâmetros ad_user_data e ad_personalization aos sinais existentes de ad_storage e analytics_storage. Esses parâmetros controlam se dados pessoais podem ser compartilhados com plataformas de mídia para modelagem preditiva, remarketing e atribuição de conversões.
-
-### Por que o estado padrão negado deve ser declarado antes do carregamento do Google Tag Manager?
-
-Declarar os estados como negados antes da inicialização do GTM impede que tags de mídia gravem cookies ou leiam identificadores logo no primeiro acesso. Qualquer tag disparada antecipadamente sem consentimento prévio constitui violação regulatória e corrompe os parâmetros de conformidade da sessão.
-
-### De que forma a configuração ads_data_redaction protege a privacidade preservando a mensuração?
-
-A ativação de ads_data_redaction remove identificadores de clique como GCLID e DCLID das requisições de rede sempre que ad_storage estiver negado. Em conjunto com url_passthrough, o mecanismo viabiliza a modelagem estatística de conversões entre páginas sem armazenar identificadores persistentes no dispositivo.
-
-### Como o framework sincroniza as preferências do banner de cookies com as tags de marketing?
-
-A função window.tavardtUpdateConsent recebe as seleções da CMP e aciona o comando gtag consent update para atualizar o dataLayer em tempo real. Os acionadores configurados no Google Tag Manager detectam a atualização e liberam dinamicamente apenas as tags autorizadas pelo visitante.
-
-### Como os engenheiros podem auditar se o Consent Mode v2 está operando sem vazamento de dados?
-
-As equipes podem analisar as requisições de rede no navegador para confirmar a presença dos parâmetros gcs e gcd nos pings de coleta do Google. Esteiras automatizadas de qualidade verificam se os pixels permanecem silenciados até que um sinal afirmativo de consentimento atualize o dataLayer.
+```bash
+npm test
+```
 
 ***
 
-## Links Úteis
+## Ligações Úteis
 
+* **Validador Web Gratuito (Navegador):** https://tools.tavardt.com/pt/validador-consent-mode-v2-rgpd/
 * **Portal Corporativo:** https://ag.tavardt.com/pt/
-* **Suíte de Diagnósticos:** https://tools.tavardt.com/pt/
+* **Checklist Técnica:** [checklist.md](checklist.md)
 * **Contacto Técnico:** https://ag.tavardt.com/pt/contacto/
 
 ***
 
-### Licença
-Distribuído sob a Licença MIT. Consulte [LICENSE](LICENSE) para obter detalhes completos.
+## Licença
 
-***
+Distribuído sob a Licença MIT. Consulte [LICENSE](LICENSE).
 
-© 2026 TAVARDT. Todos os direitos reservados.
+© 2026 TAVARDT.
