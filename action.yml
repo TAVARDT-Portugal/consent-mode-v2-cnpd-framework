@@ -6,19 +6,19 @@ branding:
   color: 'blue'
 inputs:
   target:
-    description: 'Production/staging URL or local HTML file path to audit'
+    description: 'URL de produção/staging ou caminho do ficheiro HTML local para auditar'
     required: true
   strict:
-    description: 'Fail the workflow if score is below 80'
+    description: 'Falhar o workflow se a pontuação for inferior a 80'
     required: false
     default: 'true'
   format:
-    description: 'Output format: scorecard, markdown, or json'
+    description: 'Formato de saída: scorecard, markdown ou json'
     required: false
     default: 'markdown'
 outputs:
   report:
-    description: 'Generated audit report'
+    description: 'Relatório gerado pela auditoria'
     value: ${{ steps.audit.outputs.report }}
 runs:
   using: 'composite'
