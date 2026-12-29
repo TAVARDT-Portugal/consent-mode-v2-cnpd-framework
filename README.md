@@ -11,7 +11,7 @@
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-RGPD (Regulamento UE 2016/679), Lei n.º 58/2019, Lei n.º 41/2004 (Art. 5.º — alterada pela Lei n.º 46/2012) e orientações da CNPD — zero-dependency JavaScript runtime + **`npx` CLI Auditor** + **GitHub Action**.
+RGPD (Regulamento UE 2016/679), Lei n.º 58/2019, Lei n.º 41/2004 (Art. 5.º: alterada pela Lei n.º 46/2012) e orientações da CNPD: zero-dependency JavaScript runtime + **`npx` CLI Auditor** + **GitHub Action**.
 
 ***
 
@@ -27,7 +27,7 @@ npx @tavardt-pt/consent-mode-v2-framework https://ag.tavardt.com/pt/
 
 ```text
 ==============================================================
-  TAVARDT Portugal — Auditor Consent Mode v2 & RGPD & CNPD (Lei n.º 58/2019)
+  TAVARDT: Auditor Consent Mode v2 & RGPD & CNPD (Lei n.º 58/2019)
 ==============================================================
   Alvo:  https://ag.tavardt.com/pt/
   Pontuação:   [####################] 100/100 (Nota A+)

@@ -1,9 +1,3 @@
-/**
- * Consent Mode v2 & RGPD & CNPD (Lei n.º 58/2019) Framework | TAVARDT Portugal
- * Technical Standard: RGPD (Regulamento UE 2016/679), Lei n.º 58/2019, Lei n.º 41/2004 (Art. 5.º — alterada pela Lei n.º 46/2012) e orientações da CNPD
- * Engineered by TAVARDT (https://ag.tavardt.com/pt/)
- */
-
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
     module.exports = factory(root);

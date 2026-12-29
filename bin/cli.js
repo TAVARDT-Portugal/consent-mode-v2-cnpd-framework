@@ -7,7 +7,7 @@ const { auditHtml, auditUrl, formatMarkdown } = require('../lib/auditor');
 
 function printHelp() {
   console.log(`
-TAVARDT Portugal — Auditor Consent Mode v2 & RGPD & CNPD (Lei n.º 58/2019)
+TAVARDT: Auditor Consent Mode v2 & RGPD & CNPD (Lei n.º 58/2019)
 
 Utilização:
   npx @tavardt-pt/consent-mode-v2-framework <url-or-html-file> [options]
@@ -29,11 +29,11 @@ function printScorecard(report) {
   const bar = '#'.repeat(barFilled) + '-'.repeat(20 - barFilled);
   console.log('');
   console.log('==============================================================');
-  console.log('  TAVARDT Portugal — Auditor Consent Mode v2 & RGPD & CNPD (Lei n.º 58/2019)');
+  console.log('  TAVARDT: Auditor Consent Mode v2 & RGPD & CNPD (Lei n.º 58/2019)');
   console.log('==============================================================');
   console.log(`  Alvo:  ${report.url}`);
   console.log(`  Pontuação:   [${bar}] ${report.score}/100 (Nota ${report.grade})`);
-  console.log(`  Estado:  ${report.compliant ? "CONFORME (>= 80)" : "ATENÇÃO — RISCO RGPD / ADS (< 80)"}`);
+  console.log(`  Estado:  ${report.compliant ? "CONFORME (>= 80)" : "ATENÇÃO: RISCO RGPD / ADS (< 80)"}`);
   console.log('--------------------------------------------------------------');
   for (const c of report.checks) {
     const badge = c.passed ? '[OK]   ' : '[FAIL] ';

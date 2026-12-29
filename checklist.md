@@ -1,7 +1,7 @@
 # Checklist Técnica RGPD, Lei n.º 58/2019 e CNPD (Portugal)
 
-**Enquadramento Legal:** RGPD (Regulamento UE 2016/679), Lei n.º 58/2019, Lei n.º 41/2004 (Art. 5.º — alterada pela Lei n.º 46/2012) e orientações da CNPD  
-**Mantido por:** [TAVARDT Portugal](https://ag.tavardt.com/pt/)
+**Enquadramento Legal:** RGPD (Regulamento UE 2016/679), Lei n.º 58/2019, Lei n.º 41/2004 (Art. 5.º: alterada pela Lei n.º 46/2012) e orientações da CNPD  
+**Mantido por:** [TAVARDT](https://ag.tavardt.com/pt/)
 
 ---
 
@@ -19,10 +19,10 @@
 Valide a implementação das suas etiquetas com a suíte da TAVARDT:
 
 * [Consent Mode v2 & RGPD & CNPD (Lei n.º 58/2019) Validator](https://tools.tavardt.com/pt/validador-consent-mode-v2-rgpd/)
-* [TAVARDT Portugal Diagnostic Portal](https://tools.tavardt.com/pt/)
+* [TAVARDT Diagnostic Portal](https://tools.tavardt.com/pt/)
 
 ---
 
 ## Consultoria Especializada
 
-Para auditoria RGPD e governação de etiquetas em Portugal, contacte a **[TAVARDT Portugal](https://ag.tavardt.com/pt/contacto/)**.
+Para auditoria RGPD e governação de etiquetas em Portugal, contacte a **[TAVARDT](https://ag.tavardt.com/pt/contacto/)**.
