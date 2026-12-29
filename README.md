@@ -132,6 +132,30 @@ npm test
 
 ***
 
+## 5. Perguntas Frequentes (FAQ Legal e Técnico em Portugal)
+
+### 1. O que exigem a Lei n.º 41/2004 (Art. 5.º) e a CNPD antes de carregar o GTM?
+
+Exigem consentimento prévio, livre, específico e inequívoco antes de armazenar ou aceder a informação no equipamento terminal do utilizador para fins não estritamente necessários. O estado `denied` antes do GTM assegura esse bloqueio inicial.
+
+### 2. O RGPD e a Lei n.º 58/2019 permitem caixas pré-selecionadas no banner de cookies?
+
+Não. O silêncio ou caixas pré-validadas não constituem consentimento válido. O runtime apenas ativa os sinais após chamada explícita a `window.tavardtUpdateConsent(...)` resultante de ação afirmativa.
+
+### 3. Como impedir o disparo precoce de píxeis Meta, TikTok ou Hotjar?
+
+Utilize `type="text/plain" data-tavardt-consent="marketing"` nesses scripts. O auditor CLI também deteta automaticamente qualquer píxel exposto sem bloqueio no HTML inicial.
+
+### 4. Como garantir a facilidade de revogação prevista no Art. 7.º, n.º 3 do RGPD?
+
+Associe o botão de gestão de cookies a `window.tavardtResetConsent()`, que apaga o registo em `localStorage` e repõe imediatamente todos os sinais não essenciais para `denied`.
+
+### 5. Como auditar um site português no terminal ou em CI/CD?
+
+Execute `npx @tavardt-pt/consent-mode-v2-framework https://o-seu-site.pt --strict` ou configure a GitHub Action para bloquear Pull Requests fora de conformidade.
+
+***
+
 ## Ligações Úteis
 
 * **Validador Web Gratuito (Navegador):** https://tools.tavardt.com/pt/validador-consent-mode-v2-rgpd/
