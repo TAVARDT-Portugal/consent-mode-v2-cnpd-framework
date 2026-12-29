@@ -18,8 +18,8 @@
 
 Valide a implementação das suas etiquetas com a suíte da TAVARDT:
 
-* [Consent Mode v2 & RGPD & CNPD (Lei n.º 58/2019) Validator](https://tools.tavardt.com/pt/validador-consent-mode-v2-rgpd/)
-* [TAVARDT Diagnostic Portal](https://tools.tavardt.com/pt/)
+* [Validador Consent Mode v2 & RGPD & CNPD (Lei n.º 58/2019)](https://tools.tavardt.com/pt/validador-consent-mode-v2-rgpd/)
+* [TAVARDT Portal de Diagnósticos](https://tools.tavardt.com/pt/)
 
 ---
 

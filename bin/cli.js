@@ -10,7 +10,7 @@ function printHelp() {
 TAVARDT: Auditor Consent Mode v2 & RGPD & CNPD (Lei n.º 58/2019)
 
 Utilização:
-  npx @tavardt-pt/consent-mode-v2-framework <url-or-html-file> [options]
+  npx @tavardt-pt/consent-mode-v2-framework <url-ou-ficheiro.html> [opções]
 
 Opções:
   --json       Saída estruturada em JSON
