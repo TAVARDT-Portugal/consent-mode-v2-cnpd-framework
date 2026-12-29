@@ -1,5 +1,5 @@
 name: 'TAVARDT: Consent Mode v2 & RGPD & CNPD (Lei n.º 58/2019) Auditor'
-description: 'Audits URLs or HTML files for Google Consent Mode v2, pre-consent pixel blocking, and RGPD & CNPD (Lei n.º 58/2019) compliance.'
+description: 'Audita URLs ou HTML para Consent Mode v2, bloqueio de píxeis e RGPD/CNPD (Lei 58/2019).'
 author: 'TAVARDT'
 branding:
   icon: 'shield'
